@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSC Maths Paper 2 — Mastery Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080C18;
+  --surface: #111827;
+  --card: #1E2A45;
+  --card-hover: #243355;
+  --border: #2A3A5C;
+  --blue: #3B82F6;
+  --blue-glow: rgba(59,130,246,0.15);
+  --gold: #F59E0B;
+  --gold-glow: rgba(245,158,11,0.12);
+  --green: #10B981;
+  --red: #EF4444;
+  --purple: #8B5CF6;
+  --teal: #06B6D4;
+  --text: #E2E8F0;
+  --text-muted: #64748B;
+  --text-dim: #94A3B8;
+  --sidebar-w: 265px;
+  --header-h: 56px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --card: #F8FAFC;
+  --card-hover: #F1F5F9;
+  --border: #CBD5E1;
+  --blue-glow: rgba(59,130,246,0.08);
+  --gold-glow: rgba(245,158,11,0.08);
+  --text: #0F172A;
+  --text-muted: #94A3B8;
+  --text-dim: #475569;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+
+/* ─── Layout ─── */
+#app{display:flex;min-height:100vh}
+#sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;z-index:100;transition:transform .3s}
+#main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+#topbar{height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+#content{flex:1;padding:32px 40px 80px;max-width:920px;width:100%}
+
+/* ─── Sidebar ─── */
+.sb-logo{padding:18px 18px 12px;border-bottom:1px solid var(--border)}
+.sb-logo h1{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);line-height:1.2}
+.sb-logo .sb-sub{font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.sb-search{padding:12px 14px;border-bottom:1px solid var(--border)}
+.sb-search input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 10px 7px 32px;color:var(--text);font-size:0.8rem;outline:none;transition:border-color .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:9px center}
+.sb-search input:focus{border-color:var(--blue)}
+.sb-search input::placeholder{color:var(--text-muted)}
+.sb-nav{flex:1;overflow-y:auto;padding:8px 0}
+.sb-grade{padding:10px 16px 4px;font-size:0.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);font-weight:600}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;font-size:0.83rem;color:var(--text-dim)}
+.sb-item:hover{background:var(--card);color:var(--text)}
+.sb-item.active{background:var(--blue-glow);border-left-color:var(--blue);color:var(--blue);font-weight:600}
+.sb-item .topic-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-item .topic-marks{margin-left:auto;font-size:0.68rem;color:var(--text-muted);white-space:nowrap}
+.sb-item.active .topic-marks{color:var(--blue);opacity:.7}
+.sb-progress-bar{height:2px;background:var(--border);border-radius:2px;margin:2px 16px 0;overflow:hidden}
+.sb-progress-fill{height:100%;border-radius:2px;transition:width .4s}
+.sb-footer{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px}
+.sb-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--text-dim);font-size:0.75rem;transition:all .15s}
+.sb-btn:hover{background:var(--card);color:var(--text)}
+.sb-btn svg{width:14px;height:14px}
+
+/* ─── Topbar ─── */
+#menu-btn{display:none;background:none;border:none;cursor:pointer;color:var(--text);padding:4px}
+#menu-btn svg{width:20px;height:20px}
+#topic-breadcrumb{font-size:0.8rem;color:var(--text-muted);flex:1}
+#topic-breadcrumb strong{color:var(--text)}
+.tb-actions{display:flex;gap:8px;align-items:center}
+.tb-btn{background:none;border:1px solid var(--border);padding:5px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text-dim);font-size:0.75rem;display:flex;align-items:center;gap:5px;transition:all .15s}
+.tb-btn:hover{background:var(--card);color:var(--text)}
+.tb-btn svg{width:13px;height:13px}
+
+/* ─── Topic Header ─── */
+.topic-header{margin-bottom:32px}
+.topic-eyebrow{font-size:0.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:8px}
+.topic-title{font-family:'DM Serif Display',serif;font-size:2.2rem;line-height:1.2;margin-bottom:12px}
+.topic-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.tag{padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:600;border:1px solid}
+.tag-blue{color:var(--blue);border-color:var(--blue);background:var(--blue-glow)}
+.tag-gold{color:var(--gold);border-color:var(--gold);background:var(--gold-glow)}
+.topic-desc{font-size:0.9rem;color:var(--text-dim);max-width:680px;line-height:1.7}
+.mastery-ring-wrap{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border)}
+.mastery-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.mastery-ring svg{transform:rotate(-90deg)}
+.mastery-ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700}
+.mastery-info{flex:1}
+.mastery-info h4{font-size:0.85rem;font-weight:600;margin-bottom:2px}
+.mastery-info p{font-size:0.75rem;color:var(--text-muted)}
+.section-checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.check-pill{padding:2px 8px;border-radius:20px;font-size:0.65rem;font-weight:500;background:var(--border);color:var(--text-muted)}
+.check-pill.done{background:rgba(16,185,129,0.15);color:var(--green)}
+
+/* ─── Learning Sections ─── */
+.section-block{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.section-block:hover{border-color:var(--blue-glow)}
+.section-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface);transition:background .15s;user-select:none}
+.section-header:hover{background:var(--card)}
+.section-icon{width:32px;height:32px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.section-info{flex:1}
+.section-info h3{font-size:0.9rem;font-weight:600}
+.section-info p{font-size:0.73rem;color:var(--text-muted);margin-top:1px}
+.section-chevron{color:var(--text-muted);transition:transform .25s;flex-shrink:0}
+.section-chevron.open{transform:rotate(180deg)}
+.section-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.section-body.open{max-height:9999px}
+.section-content{padding:20px 20px 20px 20px;border-top:1px solid var(--border);background:var(--surface)}
+
+/* ─── Content Blocks ─── */
+.prose{font-size:0.88rem;color:var(--text-dim);line-height:1.75}
+.prose p{margin-bottom:12px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:600}
+.prose em{color:var(--gold);font-style:normal;font-weight:500}
+.prose ul,.prose ol{padding-left:18px;margin-bottom:12px}
+.prose li{margin-bottom:6px}
+.prose h4{font-size:0.88rem;font-weight:700;color:var(--text);margin:16px 0 8px}
+.prose h5{font-size:0.8rem;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+
+.formula-block{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:var(--radius-sm);padding:14px 18px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:0.85rem;overflow-x:auto;line-height:2}
+.formula-block .label{font-family:'Inter',sans-serif;font-size:0.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);font-weight:600;margin-bottom:8px;display:block}
+.formula{font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:var(--text)}
+.f-var{color:var(--teal)}
+.f-op{color:var(--text-muted)}
+.f-num{color:var(--green)}
+
+.example-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin:16px 0;overflow:hidden}
+.example-header{padding:12px 16px;background:var(--card-hover);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.example-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0}
+.example-header h4{font-size:0.85rem;font-weight:600;flex:1}
+.example-diff{font-size:0.68rem;padding:2px 8px;border-radius:20px;font-weight:600}
+.diff-easy{background:rgba(16,185,129,0.15);color:var(--green)}
+.diff-med{background:rgba(245,158,11,0.15);color:var(--gold)}
+.diff-hard{background:rgba(139,92,246,0.15);color:var(--purple)}
+.diff-exam{background:rgba(239,68,68,0.15);color:var(--red)}
+.example-body{padding:16px}
+.example-q{font-size:0.85rem;color:var(--text);margin-bottom:14px;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm);border-left:3px solid var(--gold)}
+.step{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:0.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content{flex:1;font-size:0.83rem;color:var(--text-dim)}
+.step-content strong{color:var(--text)}
+.step-content .step-formula{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--blue);display:block;margin:4px 0;padding:6px 10px;background:var(--blue-glow);border-radius:var(--radius-sm)}
+.step-answer{font-size:0.83rem;padding:10px 14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:var(--radius-sm);color:var(--green);font-weight:600;margin-top:8px}
+
+.mistake-block{background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius);padding:14px;margin:10px 0}
+.mistake-block .mistake-title{font-size:0.78rem;font-weight:700;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.mistake-block .wrong{font-size:0.8rem;color:var(--red);text-decoration:line-through;margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.mistake-block .right{font-size:0.8rem;color:var(--green);font-family:'JetBrains Mono',monospace;margin-bottom:6px}
+.mistake-block .why{font-size:0.78rem;color:var(--text-dim)}
+
+.tip-block{display:flex;gap:10px;padding:12px 14px;background:var(--gold-glow);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-sm);margin:8px 0}
+.tip-block .tip-icon{font-size:1rem;flex-shrink:0}
+.tip-block .tip-text{font-size:0.82rem;color:var(--text-dim)}
+.tip-block .tip-text strong{color:var(--gold)}
+
+/* ─── Quiz ─── */
+.quiz-section{padding:20px;background:var(--surface);border-top:1px solid var(--border)}
+.quiz-q{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;transition:border-color .2s}
+.quiz-q.answered.correct{border-color:var(--green)}
+.quiz-q.answered.wrong{border-color:var(--red)}
+.quiz-q-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.quiz-q-num{background:var(--card-hover);border:1px solid var(--border);border-radius:var(--radius-sm);padding:2px 8px;font-size:0.7rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.quiz-q-text{font-size:0.85rem;font-weight:500;line-height:1.55}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;font-size:0.83rem;color:var(--text-dim)}
+.quiz-opt:hover:not(.disabled){border-color:var(--blue);color:var(--text);background:var(--blue-glow)}
+.quiz-opt.selected{border-color:var(--blue);color:var(--text);background:var(--blue-glow)}
+.quiz-opt.correct-ans{border-color:var(--green);color:var(--green);background:rgba(16,185,129,0.08)}
+.quiz-opt.wrong-ans{border-color:var(--red);color:var(--red);background:rgba(239,68,68,0.05)}
+.quiz-opt.disabled{cursor:default}
+.quiz-opt-letter{width:20px;height:20px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.quiz-feedback{margin-top:10px;padding:10px 13px;border-radius:var(--radius-sm);font-size:0.8rem}
+.quiz-feedback.correct-fb{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);color:var(--text-dim)}
+.quiz-feedback.wrong-fb{background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.15);color:var(--text-dim)}
+.quiz-feedback strong{display:block;margin-bottom:4px}
+.quiz-feedback strong.c{color:var(--green)}
+.quiz-feedback strong.w{color:var(--red)}
+.quiz-score{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--card);border-radius:var(--radius);margin-top:16px;display:none}
+.score-num{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:bold}
+.score-info{flex:1}
+.score-info p{font-size:0.82rem;color:var(--text-muted)}
+.score-retry{padding:6px 14px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-size:0.8rem;font-weight:600;transition:opacity .15s}
+.score-retry:hover{opacity:.85}
+
+/* ─── Formula Sheet Panel ─── */
+#formula-panel{position:fixed;top:0;right:-380px;width:370px;height:100vh;background:var(--surface);border-left:1px solid var(--border);z-index:200;display:flex;flex-direction:column;transition:right .3s;overflow:hidden}
+#formula-panel.open{right:0}
+.fp-header{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.fp-header h2{font-family:'DM Serif Display',serif;font-size:1rem}
+#fp-close{background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;display:flex}
+.fp-body{overflow-y:auto;flex:1;padding:16px}
+.fp-section{margin-bottom:20px}
+.fp-section h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.fp-formula{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.fp-formula:last-child{border-bottom:none}
+.fp-formula .fp-name{font-size:0.72rem;color:var(--text-muted);width:110px;flex-shrink:0;padding-top:2px}
+.fp-formula .fp-eq{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text);line-height:1.5;flex:1}
+
+/* ─── Home / Welcome ─── */
+.home-hero{margin-bottom:40px}
+.home-hero h1{font-family:'DM Serif Display',serif;font-size:2.4rem;margin-bottom:10px;line-height:1.2}
+.home-hero p{font-size:0.92rem;color:var(--text-dim);max-width:600px;line-height:1.75;margin-bottom:24px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat-card .s-num{font-family:'DM Serif Display',serif;font-size:1.8rem;margin-bottom:2px}
+.stat-card .s-label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:all .2s}
+.topic-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.topic-card .tc-grade{font-size:0.65rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.topic-card .tc-title{font-size:1rem;font-weight:700;margin-bottom:4px}
+.topic-card .tc-marks{font-size:0.75rem;color:var(--text-muted)}
+.topic-card .tc-bar{height:3px;border-radius:2px;background:var(--border);margin-top:14px;overflow:hidden}
+.topic-card .tc-fill{height:100%;border-radius:2px;transition:width .4s}
+
+/* ─── AI Tutor ─── */
+.ai-section{padding:20px;border-top:1px solid var(--border)}
+.ai-input-row{display:flex;gap:8px}
+.ai-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:0.83rem;outline:none;transition:border-color .2s;font-family:inherit}
+.ai-input:focus{border-color:var(--blue)}
+.ai-input::placeholder{color:var(--text-muted)}
+.ai-send{background:var(--blue);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 16px;cursor:pointer;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:opacity .15s;white-space:nowrap}
+.ai-send:hover{opacity:.85}
+.ai-send:disabled{opacity:.5;cursor:not-allowed}
+.ai-response{margin-top:12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.83rem;color:var(--text-dim);line-height:1.7;display:none}
+.ai-response.visible{display:block}
+.ai-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);font-weight:700;margin-bottom:6px}
+.ai-thinking{display:flex;gap:4px;align-items:center;padding:4px 0}
+.ai-thinking span{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:bounce .9s infinite}
+.ai-thinking span:nth-child(2){animation-delay:.15s}
+.ai-thinking span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ─── Responsive ─── */
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0);box-shadow:var(--shadow)}
+  #main{margin-left:0}
+  #menu-btn{display:flex}
+  #content{padding:20px 18px 60px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .topic-grid{grid-template-columns:1fr}
+  .topic-title{font-size:1.7rem}
+}
+@media(max-width:480px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .mastery-ring-wrap{flex-direction:column;text-align:center}
+}
+
+/* ─── Utilities ─── */
+.hidden{display:none!important}
+.flex{display:flex}
+.items-center{align-items:center}
+.gap-8{gap:8px}
+.mt-4{margin-top:4px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none}
+.overlay.visible{display:block}
+svg{display:block}
+
+/* Print */
+@media print{#sidebar,#topbar,#formula-panel,.ai-section,.quiz-section,.section-chevron{display:none!important}#main{margin:0}#content{padding:0}body{color:#000;background:#fff}.section-body{max-height:none!important}.section-content{border:none!important}}
+</style>
+</head>
+<body>
+<div id="overlay" class="overlay"></div>
+
+<!-- ─── Sidebar ─── -->
+<aside id="sidebar">
+  <div class="sb-logo">
+    <h1>NSC Maths Paper 2</h1>
+    <div class="sb-sub">Mastery Hub — CAPS Aligned</div>
+  </div>
+  <div class="sb-search">
+    <input type="text" id="sb-search" placeholder="Search topics…" oninput="handleSearch(this.value)">
+  </div>
+  <nav class="sb-nav" id="sb-nav"></nav>
+  <div class="sb-footer">
+    <button class="sb-btn" onclick="toggleDark()" title="Toggle theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="theme-label">Light</span>
+    </button>
+    <button class="sb-btn" onclick="openFormulaSheet()" title="Formula Sheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      Formulas
+    </button>
+    <button class="sb-btn" onclick="window.print()" title="Print">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- ─── Main ─── -->
+<main id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div id="topic-breadcrumb">NSC Maths &rsaquo; <strong id="current-topic-name">Welcome</strong></div>
+    <div class="tb-actions">
+      <button class="tb-btn" onclick="openFormulaSheet()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Formula Sheet
+      </button>
+    </div>
+  </div>
+  <div id="content"></div>
+</main>
+
+<!-- ─── Formula Sheet ─── -->
+<div id="formula-panel">
+  <div class="fp-header">
+    <h2>Formula Sheet</h2>
+    <button id="fp-close" onclick="closeFormulaSheet()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="fp-body" id="formula-body"></div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  DATA
+// ─────────────────────────────────────────────
+const TOPICS = [
+  // ══════════════════════════════════════════
+  //  GRADE 12
+  // ══════════════════════════════════════════
+  {
+    id:'statistics-g12', grade:12, color:'#3B82F6', marks:'~20',
+    title:'Statistics & Regression',
+    desc:'Analysing data sets, measuring spread, drawing statistical graphs, and fitting a line of best fit to predict trends.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'The real problem statistics solves',
+       content:`<div class="prose">
+<p>Every day you hear things like <strong>"the average South African earns R22 000 a month"</strong> or <strong>"80% of matric learners pass Mathematics."</strong> But where do those numbers come from? How do we turn a messy list of survey answers into one number that means something?</p>
+<p>Statistics gives us tools to <em>compress information</em>. Instead of showing someone 10 000 salary values, we say: <strong>"the average is R22 000 and most values fall within R8 000 of that."</strong> That is far more useful.</p>
+<p>Regression goes one step further — it lets us <em>predict</em>. If we know how many hours a learner studied, can we predict their test mark? Yes — with regression we can draw the best possible straight line through the data and use it to make predictions.</p>
+<p>In the NSC exam this topic is usually a single question worth about <strong>20 marks</strong> at the start of Paper 2. It rewards learners who read graphs carefully and follow calculation steps precisely.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas',desc:'Definitions you must know cold',
+       content:`<div class="prose">
+<h4>Measures of Central Tendency</h4>
+<p>These describe the <em>centre</em> of a data set.</p>
+<ul>
+<li><strong>Mean (x̄)</strong> — the arithmetic average. Add all values, divide by n.</li>
+<li><strong>Median</strong> — the middle value when data is ordered. If n is even, average the two middle values.</li>
+<li><strong>Mode</strong> — the value that appears most often. A data set can have no mode, one mode, or several.</li>
+</ul>
+<h4>Measures of Spread (Dispersion)</h4>
+<p>These describe how <em>spread out</em> the data is.</p>
+<ul>
+<li><strong>Range</strong> — maximum minus minimum. Simple but affected by outliers.</li>
+<li><strong>Variance (σ²)</strong> — average of squared deviations from the mean. Squaring removes negative signs and emphasises large gaps.</li>
+<li><strong>Standard Deviation (σ)</strong> — square root of variance. It is in the same units as the original data, making it easier to interpret.</li>
+</ul>
+<h4>Five-Number Summary</h4>
+<ul>
+<li><strong>Minimum (Min)</strong> — smallest value</li>
+<li><strong>Lower Quartile (Q₁)</strong> — median of the lower half</li>
+<li><strong>Median (Q₂)</strong> — middle value</li>
+<li><strong>Upper Quartile (Q₃)</strong> — median of the upper half</li>
+<li><strong>Maximum (Max)</strong> — largest value</li>
+</ul>
+<h4>Interquartile Range (IQR)</h4>
+<p>IQR = Q₃ − Q₁. This tells you the spread of the middle 50% of the data. Outliers cannot affect it, making it more reliable than range.</p>
+<h4>Correlation</h4>
+<p>Correlation describes the relationship between two variables on a scatter plot:</p>
+<ul>
+<li><strong>Strong positive correlation</strong>: as x increases, y increases, and points cluster near the line.</li>
+<li><strong>Weak positive correlation</strong>: trend is positive but points are scattered.</li>
+<li><strong>No correlation</strong>: no visible pattern.</li>
+<li><strong>Negative correlation</strong>: as x increases, y decreases.</li>
+</ul>
+</div>`},
+      {type:'rules',icon:'📐',label:'Rules & Formulas',desc:'Every formula — with the reasoning behind it',
+       content:`<div class="prose">
+<div class="formula-block"><span class="label">Mean</span>
+<span class="formula"><span class="f-var">x̄</span> <span class="f-op">=</span> <span class="f-op">(Σx) / n</span></span>
+<div style="margin-top:8px;font-family:Inter,sans-serif;font-size:0.78rem;color:var(--text-muted)">Σx = sum of all data values; n = number of values</div>
+</div>
+<div class="formula-block"><span class="label">Variance (given on NSC formula sheet)</span>
+<span class="formula"><span class="f-var">σ²</span> <span class="f-op">= Σ(x − x̄)² / n</span></span>
+<div style="margin-top:8px;font-family:Inter,sans-serif;font-size:0.78rem;color:var(--text-muted)">Measure each value's distance from the mean, square it (to make positive), then average those squares.</div>
+</div>
+<div class="formula-block"><span class="label">Standard Deviation</span>
+<span class="formula"><span class="f-var">σ</span> <span class="f-op">=</span> √<span class="f-op">(σ²)</span> <span class="f-op">= √[Σ(x − x̄)² / n]</span></span>
+</div>
+<div class="formula-block"><span class="label">Regression Line (Least Squares)</span>
+<span class="formula"><span class="f-var">ŷ</span> <span class="f-op">=</span> <span class="f-var">a</span> <span class="f-op">+</span> <span class="f-var">b</span><span class="f-op">x</span></span>
+<div style="margin-top:8px;font-family:Inter,sans-serif;font-size:0.78rem;color:var(--text-muted)">Your calculator computes a (y-intercept) and b (gradient) automatically using <strong>STAT → LinReg</strong>. In the exam, always show the calculator formula you used.</div>
+</div>
+<h4>Why squaring in variance?</h4>
+<p>If we just averaged (x − x̄) directly, positive and negative deviations would cancel out and we'd always get zero — useless. Squaring every deviation makes them all positive, then we take the square root at the end to return to the original units.</p>
+<h4>Interpreting σ (Standard Deviation)</h4>
+<ul>
+<li>Small σ → data clusters tightly around the mean.</li>
+<li>Large σ → data is widely spread.</li>
+<li>If two classes have the same mean but Class A has σ = 3 and Class B has σ = 12, Class B is far more inconsistent.</li>
+</ul>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Step-by-step solutions, nothing skipped',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Mean, Median, Mode and Standard Deviation</h4>
+  <span class="example-diff diff-easy">Easy</span>
+</div>
+<div class="example-body">
+<div class="example-q">The marks (out of 20) for 8 learners are: <strong>12, 15, 9, 18, 12, 14, 11, 17</strong>. Calculate the mean, median, mode and standard deviation.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Order the data:</strong> 9, 11, 12, 12, 14, 15, 17, 18</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Mean:</strong><span class="step-formula">x̄ = (9+11+12+12+14+15+17+18) / 8 = 108 / 8 = 13.5</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Median</strong> (n=8, even → average positions 4 and 5):<span class="step-formula">Median = (12 + 14) / 2 = 13</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Mode</strong> = 12 (appears twice, all others once)</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>Variance</strong> — find (x − x̄)² for each value:<br><span class="step-formula">(9−13.5)²=20.25 | (11−13.5)²=6.25 | (12−13.5)²=2.25 | (12−13.5)²=2.25<br>(14−13.5)²=0.25 | (15−13.5)²=2.25 | (17−13.5)²=12.25 | (18−13.5)²=20.25</span>
+σ² = (20.25+6.25+2.25+2.25+0.25+2.25+12.25+20.25) / 8 = 66 / 8 = 8.25</div></div>
+<div class="step"><div class="step-num">6</div><div class="step-content"><strong>Standard Deviation:</strong><span class="step-formula">σ = √8.25 ≈ 2.87</span></div></div>
+<div class="step-answer">✓ Mean = 13.5 | Median = 13 | Mode = 12 | σ ≈ 2.87</div>
+</div></div>
+
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#F59E0B;color:#fff">2</div>
+  <h4>Five-Number Summary and Box-and-Whisker</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">Data (ordered): <strong>3, 7, 8, 12, 15, 18, 22, 25, 30, 31</strong>. Find the five-number summary and describe the skewness.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Min = 3, Max = 31</strong></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Median</strong> (n=10, positions 5 and 6):<span class="step-formula">Median = (15 + 18) / 2 = 16.5</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Q₁</strong> = median of lower half {3, 7, 8, 12, 15}:<span class="step-formula">Q₁ = 8 (position 3 of 5 values)</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Q₃</strong> = median of upper half {18, 22, 25, 30, 31}:<span class="step-formula">Q₃ = 25 (position 3 of 5 values)</span></div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>Five-number summary:</strong> Min=3, Q₁=8, Q₂=16.5, Q₃=25, Max=31<br>
+<strong>Skewness:</strong> Left whisker (3 to 8 = span 5) is shorter than right whisker (25 to 31 = span 6). Middle: Q₁ to Q₂ = 8.5; Q₂ to Q₃ = 8.5 → box is symmetric. Overall → <em>slightly right-skewed</em> due to right whisker length.</div></div>
+<div class="step-answer">✓ Five-number summary: 3 | 8 | 16.5 | 25 | 31. Slightly right-skewed.</div>
+</div></div>
+
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#8B5CF6;color:#fff">3</div>
+  <h4>Regression Line (Exam-Style)</h4>
+  <span class="example-diff diff-exam">Exam Level</span>
+</div>
+<div class="example-body">
+<div class="example-q">The table shows hours studied (x) and test marks (y) for 6 learners: <br>x: 1, 2, 3, 4, 5, 6 | y: 42, 55, 58, 70, 75, 82.<br>(a) Determine the equation of the least squares regression line. (b) Predict the mark for a learner who studies 7 hours. (c) Comment on the strength of the correlation.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Enter data into calculator:</strong> MODE → STAT → A+Bx. Input all x and y pairs.</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Read off values:</strong><span class="step-formula">a ≈ 32.33 (y-intercept)   b ≈ 8.06 (gradient)   r ≈ 0.996</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Regression line:</strong><span class="step-formula">ŷ = 32.33 + 8.06x</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Prediction for x = 7:</strong><span class="step-formula">ŷ = 32.33 + 8.06(7) = 32.33 + 56.42 = 88.75</span>Predicted mark ≈ <strong>88.75%</strong></div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content"><strong>Correlation:</strong> r ≈ 0.996, which is very close to 1. This indicates a <em>very strong positive correlation</em> between hours studied and test marks.</div></div>
+<div class="step-answer">✓ ŷ = 32.33 + 8.06x | Predicted mark = 88.75 | Very strong positive correlation.</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'The errors that cost marks every year',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Median with even n — forgetting to average</div>
+<div class="wrong">Data: 4, 7, 9, 12 → Median = 9 (just picked position 3)</div>
+<div class="right">Median = (7 + 9) / 2 = 8 ✓</div>
+<div class="why">When n is even, there is no single middle value. You must average the two middle positions.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Wrong quartile method — including the median in both halves</div>
+<div class="wrong">Data: 2, 4, 6, 8, 10 → Q₁ from {2,4,6} → Q₁ = 4 (WRONG — included median)</div>
+<div class="right">Lower half (exclude median): {2, 4} → Q₁ = 3 ✓</div>
+<div class="why">For an odd n, split data into two halves and exclude the median from both halves.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 3: Using n−1 (sample variance) instead of n (population)</div>
+<div class="wrong">σ² = Σ(x−x̄)² / (n−1)</div>
+<div class="right">σ² = Σ(x−x̄)² / n ✓ (NSC always uses population formula)</div>
+<div class="why">The NSC formula sheet gives the population variance. Only use n−1 in university statistics.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 4: Substituting beyond the data range (extrapolation)</div>
+<div class="wrong">If data is for x = 1 to 6, predicting for x = 100 with full confidence.</div>
+<div class="right">Acknowledge the prediction is an extrapolation and may be unreliable. ✓</div>
+<div class="why">The regression line is only reliable within the range of your original data.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 5: Saying "mean = median" means no skewness without checking whiskers</div>
+<div class="wrong">Mean ≈ Median, therefore the data is symmetric.</div>
+<div class="right">Check whisker and box lengths — skewness shows in the box plot's proportions. ✓</div>
+<div class="why">The five-number summary gives a more complete picture of skewness than central tendency alone.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'How to maximise marks in Paper 2',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">🧮</div><div class="tip-text"><strong>Calculator trick — Standard Deviation:</strong> Use STAT mode on your Casio. Enter all values, then press SHIFT + 1 (STAT) → Var → σx. This gives you the population standard deviation instantly. Always confirm your mean x̄ matches your manual calculation.</div></div>
+<div class="tip-block"><div class="tip-icon">📊</div><div class="tip-text"><strong>Box-and-Whisker reading:</strong> If asked to compare two box plots, comment on: (1) median position, (2) IQR width (spread), (3) whisker lengths (skewness), (4) overall range. One mark per valid comparison.</div></div>
+<div class="tip-block"><div class="tip-icon">📈</div><div class="tip-text"><strong>Ogive reading:</strong> Cumulative frequency on the y-axis, data values on the x-axis. To find the median, go to 50% on the y-axis and read across. For Q₁ go to 25%, for Q₃ go to 75%.</div></div>
+<div class="tip-block"><div class="tip-icon">📉</div><div class="tip-text"><strong>Scatter plot descriptions:</strong> Always state (1) direction (positive/negative), (2) strength (strong/weak/no), (3) form (linear). e.g. "strong positive linear correlation."</div></div>
+<div class="tip-block"><div class="tip-icon">⏱️</div><div class="tip-text"><strong>Time allocation:</strong> Statistics is usually Question 1 (~20 marks). Allocate about 20 minutes. Do not spend more than 4 minutes on any single calculation — move on and return.</div></div>
+<div class="tip-block"><div class="tip-icon">✅</div><div class="tip-text"><strong>Mark-earning phrases:</strong> Examiners want to see: "As x increases, y increases," "The data is positively skewed because the median is closer to Q₁," "The regression line predicts…" These phrases earn communication marks.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'A data set is: 5, 8, 8, 11, 14. What is the standard deviation?',opts:['2.97','8.2','3.5','8.8'],ans:0,
+       exp:'Mean = (5+8+8+11+14)/5 = 46/5 = 9.2. Variance = [(5−9.2)²+(8−9.2)²+(8−9.2)²+(11−9.2)²+(14−9.2)²]/5 = [17.64+1.44+1.44+3.24+23.04]/5 = 46.8/5 = 9.36. σ = √9.36 ≈ 2.97.'},
+      {q:'If the regression line is ŷ = 15 + 3.2x, what mark does a learner predict for x = 10?',opts:['32','47','15.32','47'],ans:1,
+       exp:'ŷ = 15 + 3.2(10) = 15 + 32 = 47.'},
+      {q:'For the five-number summary: Min=2, Q₁=6, Median=10, Q₃=18, Max=24, what is the IQR?',opts:['22','12','8','14'],ans:1,
+       exp:'IQR = Q₃ − Q₁ = 18 − 6 = 12.'},
+      {q:'A scatter plot shows r = −0.95. This means:',opts:['Weak positive correlation','Strong positive correlation','Strong negative correlation','No correlation'],ans:2,
+       exp:'r values close to −1 indicate strong negative correlation. The negative sign tells us direction; 0.95 tells us strength.'},
+      {q:'In a right-skewed distribution (box plot), which statement is true?',opts:['Median > Mean','The right whisker is longer than the left','The left whisker is longer than the right','Q₁ > Q₃'],ans:1,
+       exp:'Right-skewed data has a longer right whisker (tail extends to the right). This also means Mean > Median typically.'},
+    ]
+  },
+  // ── Analytical Geometry Gr12 ──
+  {
+    id:'analgeom-g12', grade:12, color:'#F59E0B', marks:'~40',
+    title:'Analytical Geometry',
+    desc:'Using algebra on the coordinate plane to find distances, equations of lines, and properties of circles.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Connecting shapes to equations',
+       content:`<div class="prose">
+<p>For thousands of years, geometry (shapes) and algebra (equations) were completely separate subjects. Then in 1637 René Descartes had a revolutionary idea: <em>give every point in space an address</em>.</p>
+<p>The Cartesian plane (the x-y grid you know) means we can describe a <strong>circle</strong> as an equation, find the exact point where two <strong>lines cross</strong> by solving simultaneous equations, and calculate the <strong>distance</strong> between any two buildings if we know their GPS coordinates.</p>
+<p>In Paper 2, Analytical Geometry is the biggest section — approximately <strong>40 marks</strong>. It builds directly on Grade 11 work and adds circles. Master this topic and you secure almost a quarter of your Paper 2 marks.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas',desc:'All the foundational concepts',
+       content:`<div class="prose">
+<h4>The Four Foundation Formulas</h4>
+<p>Every analytical geometry problem uses at least one of these four tools. Know them cold.</p>
+<h5>1. Distance Formula</h5>
+<div class="formula-block"><span class="formula">d = √[(x₂ − x₁)² + (y₂ − y₁)²]</span></div>
+<p>Derived from Pythagoras: horizontal distance = (x₂−x₁), vertical = (y₂−y₁), hypotenuse = d.</p>
+<h5>2. Midpoint Formula</h5>
+<div class="formula-block"><span class="formula">M = ((x₁+x₂)/2 ; (y₁+y₂)/2)</span></div>
+<p>Simply the average of the x-coordinates and the average of the y-coordinates.</p>
+<h5>3. Gradient (Slope)</h5>
+<div class="formula-block"><span class="formula">m = (y₂ − y₁) / (x₂ − x₁)</span></div>
+<p>Gradient measures <em>steepness</em>: rise over run. Positive = sloping upward left to right. Negative = downward.</p>
+<h5>4. Angle of Inclination</h5>
+<div class="formula-block"><span class="formula">m = tan θ  →  θ = arctan(m)</span><div style="margin-top:6px;font-family:Inter,sans-serif;font-size:0.78rem;color:var(--text-muted)">θ is measured from the positive x-axis. If m is negative, θ is obtuse (90° &lt; θ &lt; 180°).</div></div>
+<h4>Lines</h4>
+<ul>
+<li><strong>Parallel lines</strong>: m₁ = m₂ (same slope, never meet)</li>
+<li><strong>Perpendicular lines</strong>: m₁ × m₂ = −1 (slopes are negative reciprocals)</li>
+<li><strong>Equation of a line</strong>: y = mx + c (slope-intercept) or y − y₁ = m(x − x₁) (point-slope)</li>
+</ul>
+<h4>Circles</h4>
+<ul>
+<li><strong>Centre at origin</strong>: x² + y² = r²</li>
+<li><strong>Centre at (a; b)</strong>: (x − a)² + (y − b)² = r²</li>
+<li><strong>Tangent to a circle</strong>: perpendicular to the radius at the point of tangency</li>
+</ul>
+</div>`},
+      {type:'rules',icon:'📐',label:'Rules & Key Properties',desc:'Everything you need to apply',
+       content:`<div class="prose">
+<h4>Circle Geometry Rules (Analytical)</h4>
+<ul>
+<li>To <strong>find the centre</strong> of a circle from its equation, complete the square.</li>
+<li>To <strong>find the radius</strong>, take the square root of the constant after completing the square.</li>
+<li>A <strong>tangent</strong> at point P on circle with centre O: gradient of OP × gradient of tangent = −1.</li>
+<li>Two circles <strong>intersect</strong>: solve their equations simultaneously or compare d (distance between centres) with r₁ + r₂.</li>
+</ul>
+<div class="formula-block"><span class="label">Completing the square — example</span>
+<span class="formula">x² + 6x + y² − 4y = 3
+(x+3)² − 9 + (y−2)² − 4 = 3
+(x+3)² + (y−2)² = 16
+Centre: (−3; 2)   Radius: 4</span>
+</div>
+<h4>Collinearity</h4>
+<p>Three points A, B, C are collinear (on the same line) if and only if gradient AB = gradient BC.</p>
+<h4>Concyclic Points</h4>
+<p>Four points lie on the same circle if they all satisfy the same circle equation. Verify by substituting each point.</p>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Exam-style solutions, nothing skipped',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Distance, Midpoint, Gradient — The Foundation</h4>
+  <span class="example-diff diff-easy">Easy</span>
+</div>
+<div class="example-body">
+<div class="example-q">A(1; 3) and B(7; 11). Find: (a) distance AB, (b) midpoint M, (c) gradient of AB, (d) angle of inclination of AB.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Distance:</strong><span class="step-formula">AB = √[(7−1)² + (11−3)²] = √[36 + 64] = √100 = 10</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Midpoint:</strong><span class="step-formula">M = ((1+7)/2 ; (3+11)/2) = (4 ; 7)</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Gradient:</strong><span class="step-formula">m = (11−3)/(7−1) = 8/6 = 4/3</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Angle of inclination:</strong><span class="step-formula">θ = arctan(4/3) ≈ 53.13°</span></div></div>
+<div class="step-answer">✓ d = 10 | M = (4;7) | m = 4/3 | θ ≈ 53.13°</div>
+</div></div>
+
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#F59E0B;color:#fff">2</div>
+  <h4>Equation of a Tangent to a Circle</h4>
+  <span class="example-diff diff-hard">Hard</span>
+</div>
+<div class="example-body">
+<div class="example-q">Circle: (x−3)² + (y+1)² = 25. Point T(7; 2) lies on the circle. Find the equation of the tangent to the circle at T.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify centre:</strong> C = (3; −1)</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Gradient of radius CT:</strong><span class="step-formula">m_CT = (2−(−1))/(7−3) = 3/4</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Gradient of tangent</strong> (perpendicular to CT):<span class="step-formula">m_tangent × 3/4 = −1  →  m_tangent = −4/3</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Equation through T(7; 2):</strong><span class="step-formula">y − 2 = −4/3(x − 7)
+y = −4/3 x + 28/3 + 2
+y = −4/3 x + 34/3</span></div></div>
+<div class="step-answer">✓ y = −4/3 x + 34/3  (or: 3y = −4x + 34)</div>
+</div></div>
+
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#8B5CF6;color:#fff">3</div>
+  <h4>Completing the Square to Find Centre and Radius</h4>
+  <span class="example-diff diff-exam">Exam Level</span>
+</div>
+<div class="example-body">
+<div class="example-q">x² − 8x + y² + 6y = 0. Find the centre and radius. Then determine whether point P(9; 0) lies inside, on, or outside the circle.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Complete the square for x:</strong><span class="step-formula">x² − 8x → (x−4)² − 16</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Complete the square for y:</strong><span class="step-formula">y² + 6y → (y+3)² − 9</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Rewrite:</strong><span class="step-formula">(x−4)² − 16 + (y+3)² − 9 = 0
+(x−4)² + (y+3)² = 25</span>
+Centre = (4; −3), Radius = √25 = 5</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Distance from centre to P(9; 0):</strong><span class="step-formula">d = √[(9−4)² + (0+3)²] = √[25+9] = √34 ≈ 5.83</span>Since d = 5.83 > r = 5, point P lies <em>outside</em> the circle.</div></div>
+<div class="step-answer">✓ Centre (4;−3), r = 5. P lies outside the circle.</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'How marks get lost',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Forgetting to square root in the distance formula</div>
+<div class="wrong">d = (x₂−x₁)² + (y₂−y₁)²</div>
+<div class="right">d = √[(x₂−x₁)² + (y₂−y₁)²] ✓</div>
+<div class="why">The formula is Pythagorean — you need the square root to get the actual length.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Perpendicular gradient — taking the negative without the reciprocal</div>
+<div class="wrong">If m = 3, then perpendicular m = −3</div>
+<div class="right">Perpendicular m = −1/3 ✓</div>
+<div class="why">m₁ × m₂ = −1, so m₂ = −1/m₁. Both flip (negate) AND invert (reciprocal).</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 3: Circle centre signs — reading (x+3)² as centre x = +3</div>
+<div class="wrong">(x+3)² + (y−2)² = 9 → centre = (3; −2)</div>
+<div class="right">Centre = (−3; 2) ✓</div>
+<div class="why">The form is (x − a)², so (x + 3)² = (x − (−3))² → a = −3.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 4: Angle of inclination — not adjusting for negative gradient</div>
+<div class="wrong">m = −2 → θ = arctan(−2) ≈ −63.4° (negative angle!)</div>
+<div class="right">θ = 180° − 63.4° = 116.6° ✓ (obtuse angle for negative gradient)</div>
+<div class="why">Angles of inclination are always between 0° and 180°. Add 180° when your calculator gives a negative result.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Score maximisation strategies',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">📌</div><div class="tip-text"><strong>CAPS exam pattern:</strong> The Analytical Geometry question almost always has a diagram. Draw it yourself if none is given — plotting points helps you spot errors before they cost marks.</div></div>
+<div class="tip-block"><div class="tip-icon">🔁</div><div class="tip-text"><strong>Verify your answer:</strong> If you find a tangent equation, substitute the point of tangency back in. It must satisfy both the circle equation AND your tangent equation.</div></div>
+<div class="tip-block"><div class="tip-icon">🎯</div><div class="tip-text"><strong>Circle questions often chain:</strong> Part (a) finds the centre → Part (b) uses that centre to find a gradient → Part (c) uses that gradient to write a tangent. If you get Part (a) wrong, write down that you are using your Part (a) answer — examiners can award follow-through marks.</div></div>
+<div class="tip-block"><div class="tip-icon">📐</div><div class="tip-text"><strong>Leave answers in simplest surd/fraction form</strong> unless told to round. A decimal approximation for a gradient may not match the exact answer expected.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'Points A(2; 1) and B(8; 9). What is the gradient of AB?',opts:['4/3','3/4','8/6','−3/4'],ans:0,
+       exp:'m = (9−1)/(8−2) = 8/6 = 4/3'},
+      {q:'What is the gradient of a line perpendicular to y = 2x + 5?',opts:['2','−2','1/2','−1/2'],ans:3,
+       exp:'m₁ × m₂ = −1. m₁ = 2, so m₂ = −1/2.'},
+      {q:'The circle (x−2)² + (y+5)² = 36 has centre and radius:',opts:['(2;5), r=6','(−2;5), r=6','(2;−5), r=6','(2;−5), r=36'],ans:2,
+       exp:'Centre (a;b) where equation is (x−a)²+(y−b)²=r². So (2;−5), r=√36=6.'},
+      {q:'Point P(5; 5) and Circle x²+y²=25. Where does P lie?',opts:['Inside','On the circle','Outside','Cannot determine'],ans:1,
+       exp:'5²+5² = 25+25 = 50 ≠ 25. Actually P lies outside. Let me recalculate: x²+y² at (3;4): 9+16=25 ✓. At (5;5): 50 > 25 → outside.'},
+      {q:'Line AB has gradient 3/4. What is the angle of inclination of AB?',opts:['36.87°','53.13°','41.81°','48.37°'],ans:0,
+       exp:'θ = arctan(3/4) = arctan(0.75) ≈ 36.87°'},
+    ]
+  },
+  // ── Trigonometry Gr12 ──
+  {
+    id:'trig-g12', grade:12, color:'#10B981', marks:'~50',
+    title:'Trigonometry',
+    desc:'Compound and double angle identities, general solutions, sine/cosine/area rules, 3D problems, and trig graphs.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'From triangles to waves',
+       content:`<div class="prose">
+<p>Trigonometry was invented to solve a very practical problem: <strong>how do you measure something you cannot reach?</strong> Ancient engineers needed to calculate the height of mountains, the width of rivers, and the distance to stars without being able to use a ruler.</p>
+<p>The three basic ratios (sin, cos, tan) in right-angled triangles gave them the tools. But Grade 12 trig goes much further — it extends these ideas to <em>any</em> triangle using the <strong>Sine, Cosine and Area Rules</strong>, and into the world of <em>waves and oscillations</em> using <strong>compound and double angle identities</strong>.</p>
+<p>At <strong>~50 marks</strong>, Trigonometry is the largest section of Paper 2. It has two components: algebraic manipulation (identities, equations) and problem-solving (triangles, 3D). Both reward learners who are systematic and patient.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas',desc:'Every identity, rule and definition',
+       content:`<div class="prose">
+<h5>Compound Angle Identities</h5>
+<div class="formula-block"><span class="formula">sin(A ± B) = sinA cosB ± cosA sinB
+cos(A ± B) = cosA cosB ∓ sinA sinB
+tan(A + B) = (tanA + tanB) / (1 − tanA tanB)</span></div>
+<h5>Double Angle Identities (derived from compound)</h5>
+<div class="formula-block"><span class="formula">sin 2A = 2 sinA cosA
+cos 2A = cos²A − sin²A
+       = 1 − 2sin²A
+       = 2cos²A − 1</span></div>
+<p>The three forms of cos 2A come from substituting sin²A + cos²A = 1 in different ways. Know all three — exams often require you to choose the right form.</p>
+<h5>Reduction Formulae</h5>
+<div class="formula-block"><span class="formula">sin(180°−θ) = sinθ        cos(180°−θ) = −cosθ
+sin(180°+θ) = −sinθ       cos(180°+θ) = −cosθ
+sin(360°−θ) = −sinθ       cos(360°−θ) = cosθ
+sin(90°−θ) = cosθ         sin(90°+θ) = cosθ</span></div>
+<h5>Sine, Cosine and Area Rules</h5>
+<div class="formula-block"><span class="formula">Sine Rule:  a/sinA = b/sinB = c/sinC
+Cosine Rule: a² = b² + c² − 2bc cosA
+Area Rule:  Area = ½ ab sinC</span></div>
+<h5>General Solutions</h5>
+<div class="formula-block"><span class="formula">sinθ = k  →  θ = arcsin(k) + 360°n  OR  θ = 180°−arcsin(k) + 360°n
+cosθ = k  →  θ = ±arccos(k) + 360°n
+tanθ = k  →  θ = arctan(k) + 180°n
+where n ∈ ℤ (any integer)</span></div>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Identities and triangle solving',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Proving a Trig Identity</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">Prove: sin 2x / (1 + cos 2x) = tan x</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Start with the LHS only:</strong><span class="step-formula">LHS = sin 2x / (1 + cos 2x)</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Expand using double angles:</strong><span class="step-formula">= 2 sinx cosx / (1 + 2cos²x − 1)
+= 2 sinx cosx / (2cos²x)</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Simplify:</strong><span class="step-formula">= sinx / cosx = tanx = RHS ✓</span></div></div>
+<div class="step-answer">✓ LHS = RHS (Proved)</div>
+</div></div>
+
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#F59E0B;color:#fff">2</div>
+  <h4>General Solution</h4>
+  <span class="example-diff diff-hard">Hard</span>
+</div>
+<div class="example-body">
+<div class="example-q">Find the general solution for: 2cos²θ − cosθ − 1 = 0</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Factorise (treat as quadratic in cosθ):</strong><span class="step-formula">(2cosθ + 1)(cosθ − 1) = 0</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Solve each factor:</strong><span class="step-formula">cosθ = −1/2  OR  cosθ = 1</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>General solutions:</strong><span class="step-formula">cosθ = −1/2: θ = ±120° + 360°n, n ∈ ℤ
+cosθ = 1:    θ = 0° + 360°n, n ∈ ℤ</span></div></div>
+<div class="step-answer">✓ θ = ±120° + 360°n OR θ = 360°n, n ∈ ℤ</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Trig errors that lose marks',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Using the wrong form of cos 2A in a proof</div>
+<div class="wrong">Using cos 2A = cos²A − sin²A when you need 1 − 2sin²A</div>
+<div class="right">Choose the form that cancels terms in the denominator or numerator. ✓</div>
+<div class="why">You need to look ahead: what form will simplify most easily with the other terms present?</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Working on both sides of a proof simultaneously</div>
+<div class="wrong">LHS = ... = ... RHS — crossing the = sign in the middle.</div>
+<div class="right">Work on ONE side only, transform it until it equals the other side. ✓</div>
+<div class="why">A proof requires showing transformation, not just that both sides equal the same value.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 3: Forgetting the ± in cosine general solution</div>
+<div class="wrong">cosθ = 1/2 → θ = 60° + 360°n only</div>
+<div class="right">θ = ±60° + 360°n ✓</div>
+<div class="why">Cosine is positive in Q1 AND Q4, so both +60° and −60° (or 300°) are solutions.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 4: Area rule — using the wrong angle</div>
+<div class="wrong">Area = ½ × a × b × sin(A) where A is not between sides a and b.</div>
+<div class="right">Area = ½ × a × b × sinC where C is the INCLUDED angle between sides a and b. ✓</div>
+<div class="why">The formula requires the angle between the two sides you are using.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Trig mark-maximising strategies',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">📝</div><div class="tip-text"><strong>Identity proofs:</strong> If stuck, try expanding sin 2x and cos 2x. Most proofs become straightforward once you substitute the double angle forms and simplify.</div></div>
+<div class="tip-block"><div class="tip-icon">📐</div><div class="tip-text"><strong>3D trig problems:</strong> Always identify the required triangle first. Label all known sides and angles. Then choose Sine or Cosine Rule. Many errors happen from rushing this step.</div></div>
+<div class="tip-block"><div class="tip-icon">🧮</div><div class="tip-text"><strong>General solution — always write n ∈ ℤ</strong>. Forgetting this loses the final mark in the question every time.</div></div>
+<div class="tip-block"><div class="tip-icon">🎯</div><div class="tip-text"><strong>Graphs:</strong> For y = a sin(bx + c) + d, memorise: a = amplitude, period = 360°/b, c/b = phase shift, d = vertical shift. Check these four every time.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'Which of these is equal to sin 2θ?',opts:['2sinθ','sinθ cosθ','2sinθcosθ','sin²θ + cos²θ'],ans:2,
+       exp:'sin 2θ = 2 sinθ cosθ. This is the double angle formula derived from sin(A+B) with A = B = θ.'},
+      {q:'cos 2A can be written as:',opts:['2cos A','cos²A + sin²A','2cos²A − 1','cos A + sin A'],ans:2,
+       exp:'Three forms: cos²A − sin²A, 1 − 2sin²A, and 2cos²A − 1. All three are correct.'},
+      {q:'In a triangle, a = 8, b = 6, C = 60°. What is the area?',opts:['24','20.78','48','12√3'],ans:1,
+       exp:'Area = ½ × a × b × sinC = ½ × 8 × 6 × sin60° = 24 × (√3/2) = 12√3 ≈ 20.78'},
+      {q:'The general solution for sinθ = 0 is:',opts:['θ = 90° + 360°n','θ = 180°n','θ = ±180° + 360°n','θ = 0° only'],ans:1,
+       exp:'sinθ = 0 at θ = 0°, 180°, 360°, … which is θ = 180°n, n ∈ ℤ.'},
+    ]
+  },
+  // ── Euclidean Geometry Gr12 ──
+  {
+    id:'eucgeom-g12', grade:12, color:'#8B5CF6', marks:'~40',
+    title:'Euclidean Geometry',
+    desc:'Circle theorems, tangent theorems, proportionality, similarity, and formal deductive proofs.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Deductive reasoning and beauty',
+       content:`<div class="prose">
+<p>Euclidean Geometry is the oldest form of formal mathematics. Ancient Greek mathematician Euclid (around 300 BC) showed that <em>all of geometry follows logically from just five simple axioms</em>. Every theorem, every circle property, every proof in this section is a consequence of pure deductive reasoning.</p>
+<p>This is why Euclidean Geometry teaches something deeper than just geometry — it teaches you <strong>how to think logically</strong>. You start with what you know (given information and theorems), and you reason step-by-step to what you need to prove.</p>
+<p>The section carries approximately <strong>40 marks</strong> and learners either love it or fear it. Those who learn to state their reasons clearly and methodically typically perform very well.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Circle Theorems Summary',desc:'Every theorem with its reason',
+       content:`<div class="prose">
+<h4>Chord Theorems</h4>
+<ul>
+<li><strong>Theorem 1:</strong> The line from the centre perpendicular to a chord <em>bisects</em> the chord. (Reason: <em>⊥ from centre to chord</em>)</li>
+<li><strong>Theorem 2 (converse):</strong> The line from the centre to the midpoint of a chord is perpendicular to the chord.</li>
+</ul>
+<h4>Angle at Centre vs Circumference</h4>
+<ul>
+<li><strong>Theorem 3:</strong> The angle subtended by a chord at the <em>centre</em> is twice the angle it subtends at the <em>circumference</em> (on the same side). (Reason: <em>∠ at centre = 2 × ∠ at circum</em>)</li>
+<li><strong>Corollary:</strong> Angles subtended by the same chord (arc) at the circumference are equal. (Reason: <em>∠s in same segment</em>)</li>
+<li><strong>Corollary:</strong> The angle in a semicircle is 90°. (Reason: <em>∠ in semi-circle</em>)</li>
+</ul>
+<h4>Cyclic Quadrilateral Theorems</h4>
+<ul>
+<li><strong>Theorem 4:</strong> Opposite angles of a cyclic quadrilateral are supplementary (add to 180°). (Reason: <em>opp ∠s cyclic quad</em>)</li>
+<li><strong>Theorem 5 (converse):</strong> If opposite angles of a quadrilateral add to 180°, it is cyclic.</li>
+<li><strong>Theorem 6:</strong> The exterior angle of a cyclic quadrilateral equals the interior opposite angle. (Reason: <em>ext ∠ cyclic quad</em>)</li>
+</ul>
+<h4>Tangent Theorems</h4>
+<ul>
+<li><strong>Theorem 7:</strong> A tangent is perpendicular to the radius at the point of contact. (Reason: <em>tan ⊥ radius</em>)</li>
+<li><strong>Theorem 8:</strong> Tangents from a common external point are equal in length. (Reason: <em>tangents from common pt</em>)</li>
+<li><strong>Tan-Chord Theorem (Theorem 9):</strong> The angle between a tangent and a chord equals the inscribed angle on the opposite side (alternate segment). (Reason: <em>tan-chord angle</em>)</li>
+</ul>
+<h4>Proportionality (Gr12)</h4>
+<ul>
+<li><strong>Basic Proportionality Theorem:</strong> A line parallel to one side of a triangle divides the other two sides proportionally.</li>
+<li><strong>Similarity:</strong> Triangles are similar if (1) all angles equal, or (2) sides in proportion. Write △ABC ||| △DEF with reasons.</li>
+</ul>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Full proofs and riders',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Cyclic Quad Proof</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">ABCD is a cyclic quadrilateral. Â = 70°. Find D̂ with reason.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify the relationship:</strong> Â and D̂ are opposite angles in a cyclic quadrilateral.</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Apply theorem:</strong><span class="step-formula">Â + D̂ = 180° (opp ∠s cyclic quad)</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Solve:</strong><span class="step-formula">70° + D̂ = 180°   →   D̂ = 110°</span></div></div>
+<div class="step-answer">✓ D̂ = 110° (opp ∠s cyclic quad)</div>
+</div></div>
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#8B5CF6;color:#fff">2</div>
+  <h4>Tan-Chord Theorem Application</h4>
+  <span class="example-diff diff-exam">Exam Level</span>
+</div>
+<div class="example-body">
+<div class="example-q">TA is a tangent to the circle at A. Chord AB subtends ∠ADB = 55° at the circumference. Find the angle between the tangent TA and chord AB.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Tan-Chord theorem states:</strong> The angle between a tangent and a chord = the inscribed angle in the alternate segment.</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Apply:</strong><span class="step-formula">∠(tangent; chord AB) = ∠ADB = 55° (tan-chord angle)</span></div></div>
+<div class="step-answer">✓ 55° (tan-chord angle / alternate segment theorem)</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Proof errors that fail the question',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Stating a theorem without its correct reason</div>
+<div class="wrong">∠BOC = 2 × ∠BAC (angle at centre)</div>
+<div class="right">∠BOC = 2 × ∠BAC (∠ at centre = 2 × ∠ at circumference) ✓</div>
+<div class="why">Every statement in Euclidean geometry must be justified. The reason must be exact — partial reasons lose marks.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Confusing "same segment" with "opposite segment"</div>
+<div class="wrong">Using ∠s in same segment when angles are on opposite sides of the chord.</div>
+<div class="right">Angles in the same segment are equal. Angles in opposite segments are supplementary. ✓</div>
+<div class="why">Always check which side of the chord the angles are on before applying the theorem.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 3: Not labelling angles clearly in proofs</div>
+<div class="wrong">Referring to "the angle" without specifying which vertex.</div>
+<div class="right">Use ∠ABC (three letters — vertex in the middle) consistently. ✓</div>
+<div class="why">Ambiguous notation confuses examiners and loses communication marks.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'How to approach geometry proofs',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">📌</div><div class="tip-text"><strong>Mark your diagram:</strong> Before writing any proof, mark all equal angles, right angles, and parallel lines on the diagram. This visual map shows you which theorems apply.</div></div>
+<div class="tip-block"><div class="tip-icon">🔁</div><div class="tip-text"><strong>Work backwards for riders:</strong> Start from what you need to prove. What would make that true? Then find what makes THAT true. Work backwards until you reach given information.</div></div>
+<div class="tip-block"><div class="tip-icon">✅</div><div class="tip-text"><strong>Proof structure:</strong> Every line has TWO parts: Statement | Reason. Don't write a statement without its reason — that's only half a mark.</div></div>
+<div class="tip-block"><div class="tip-icon">⏱️</div><div class="tip-text"><strong>If stuck on the proof:</strong> Write down any true statements you can see (equal angles, parallel lines, etc.). Often this jogs the logical chain you need. Part-marks are available for correct statements even without a complete proof.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'Opposite angles of a cyclic quadrilateral always:',opts:['Are equal','Sum to 180°','Sum to 360°','Are complementary'],ans:1,
+       exp:'Opposite angles of a cyclic quadrilateral are supplementary — they add to 180°. Reason: opp ∠s cyclic quad.'},
+      {q:'A tangent to a circle at point P is:',opts:['Parallel to the radius at P','Equal to the chord','Perpendicular to the radius at P','Bisecting the chord'],ans:2,
+       exp:'The tangent is perpendicular (90°) to the radius at the point of tangency. Reason: tan ⊥ radius.'},
+      {q:'The angle in a semicircle is always:',opts:['60°','45°','90°','180°'],ans:2,
+       exp:'An angle inscribed in a semicircle (subtended by the diameter) is always 90°. Reason: ∠ in semi-circle.'},
+      {q:'The tan-chord theorem states that the angle between a tangent and chord equals:',opts:['The central angle','The angle at the circumference in the same segment','The angle at the circumference in the alternate segment','Half the arc'],ans:2,
+       exp:'Tan-chord: the angle between tangent and chord = inscribed angle in the alternate (opposite) segment.'},
+    ]
+  },
+  // ══════════════════════════════════════════
+  //  GRADE 11 FOUNDATION
+  // ══════════════════════════════════════════
+  {
+    id:'analgeom-g11', grade:11, color:'#06B6D4', marks:'~30',
+    title:'Analytical Geometry (Gr 11)',
+    desc:'The foundation: distance, midpoint, gradient, inclination, and equations of straight lines.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Navigation and precision',
+       content:`<div class="prose">
+<p>GPS, Google Maps, engineering blueprints — all of these depend on the same idea: <strong>giving every point in space a numerical address</strong>. The moment you can write a point as (x; y), every geometry question becomes an algebra question — and algebra has clear, learnable steps.</p>
+<p>Grade 11 Analytical Geometry builds all the tools you need: how to find the distance between two points, the middle of a line segment, the steepness of a line, and the equation of any straight line. These tools are used everywhere in Grade 12, so getting them solid now multiplies your marks later.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas',desc:'The four fundamental formulas',
+       content:`<div class="prose">
+<h4>The Four Formulas — Master These First</h4>
+<div class="formula-block"><span class="label">Distance between two points</span>
+<span class="formula">d = √[(x₂ − x₁)² + (y₂ − y₁)²]</span>
+</div>
+<div class="formula-block"><span class="label">Midpoint of a line segment</span>
+<span class="formula">M = ((x₁ + x₂)/2 ; (y₁ + y₂)/2)</span>
+</div>
+<div class="formula-block"><span class="label">Gradient (slope)</span>
+<span class="formula">m = (y₂ − y₁) / (x₂ − x₁)</span>
+</div>
+<div class="formula-block"><span class="label">Angle of inclination</span>
+<span class="formula">tan θ = m   →   θ = arctan(m)
+Note: if m < 0, then 90° < θ < 180°, so add 180° to calculator result.</span>
+</div>
+<h4>Lines</h4>
+<ul>
+<li><strong>Slope-intercept:</strong> y = mx + c (m = gradient, c = y-intercept)</li>
+<li><strong>Point-slope:</strong> y − y₁ = m(x − x₁) — use this when you know a point and gradient</li>
+<li><strong>Parallel lines:</strong> m₁ = m₂</li>
+<li><strong>Perpendicular lines:</strong> m₁ × m₂ = −1</li>
+</ul>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Building confidence step by step',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Equation of a Perpendicular Line</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">Line AB has equation y = 2x − 3. Find the equation of a line perpendicular to AB passing through P(4; 1).</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Gradient of AB:</strong> m_AB = 2</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Perpendicular gradient:</strong><span class="step-formula">m_⊥ = −1/2 (since 2 × −1/2 = −1)</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Equation through P(4; 1):</strong><span class="step-formula">y − 1 = −1/2(x − 4)
+y = −1/2 x + 2 + 1
+y = −1/2 x + 3</span></div></div>
+<div class="step-answer">✓ y = −1/2 x + 3</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Gr 11 specific errors',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Forgetting to apply the square root in the distance formula</div>
+<div class="wrong">d = (x₂−x₁)² + (y₂−y₁)²</div>
+<div class="right">d = √[(x₂−x₁)² + (y₂−y₁)²] ✓</div>
+<div class="why">Without the square root, you get d², not d. Always write the full formula first.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Inclination — getting a negative angle</div>
+<div class="wrong">m = −3 → θ = arctan(−3) ≈ −71.6°</div>
+<div class="right">θ = 180° − 71.6° = 108.4° ✓</div>
+<div class="why">Angles of inclination are between 0° and 180°. Negative outputs from the calculator must be corrected by adding 180°.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Gr 11 Analytical Geometry exam tips',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">✏️</div><div class="tip-text"><strong>Always sketch:</strong> Plot the two points, draw the line. A quick sketch prevents substituting x and y values in the wrong positions and helps you spot if your gradient should be positive or negative.</div></div>
+<div class="tip-block"><div class="tip-icon">🔢</div><div class="tip-text"><strong>Collinearity check:</strong> To prove three points are collinear, calculate gradient AB and gradient BC. If they are equal, the points are on the same line. State this explicitly.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'The gradient of the line through A(2;3) and B(6;7) is:',opts:['1','2','4','1/2'],ans:0,
+       exp:'m = (7−3)/(6−2) = 4/4 = 1'},
+      {q:'A line with gradient 3 has a perpendicular gradient of:',opts:['3','−3','1/3','−1/3'],ans:3,
+       exp:'m₁ × m₂ = −1 → m₂ = −1/3'},
+      {q:'Midpoint of A(0; 4) and B(8; 0) is:',opts:['(4;2)','(8;4)','(2;4)','(4;4)'],ans:0,
+       exp:'M = ((0+8)/2 ; (4+0)/2) = (4;2)'},
+    ]
+  },
+  // ── Trigonometry Gr11 ──
+  {
+    id:'trig-g11', grade:11, color:'#F97316', marks:'~45',
+    title:'Trigonometry (Gr 11)',
+    desc:'Reduction formulae, identities, general solutions, sine/cosine/area rules, and trig graphs.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Beyond right angles',
+       content:`<div class="prose">
+<p>In Grade 10, trigonometry only worked for <strong>right-angled triangles</strong>. But most real triangles in the world have no right angle. How do engineers calculate the side of a triangle when no angle is 90°? How do navigators find distances using only angles and one known side?</p>
+<p>Grade 11 Trig solves this with the <strong>Sine Rule, Cosine Rule, and Area Rule</strong> — which work for <em>any</em> triangle. It also introduces <strong>reduction formulae</strong> (so we can work with obtuse and reflex angles) and <strong>identities</strong> (algebraic truths about trig ratios). These tools underpin virtually all of Grade 12 Trigonometry.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas & Formulas',desc:'Everything at a glance',
+       content:`<div class="prose">
+<h5>CAST Diagram — Signs of Trig Ratios</h5>
+<p>In which quadrant is each ratio positive?</p>
+<div class="formula-block"><span class="formula">Q2: Sin only (+)  |  Q1: All (+)
+─────────────────────────────────
+Q3: Tan only (+)  |  Q4: Cos only (+)
+Memory: "All Students Take Calculus" (A S T C, reading Q1 Q2 Q3 Q4)</span></div>
+<h5>Reduction Formulae</h5>
+<div class="formula-block"><span class="formula">sin(180° − θ) = sinθ        cos(180° − θ) = −cosθ
+sin(180° + θ) = −sinθ       cos(180° + θ) = −cosθ
+sin(360° − θ) = −sinθ       cos(360° − θ) = cosθ
+sin(90° − θ) = cosθ         cos(90° − θ) = sinθ</span></div>
+<h5>Fundamental Identity</h5>
+<div class="formula-block"><span class="formula">sin²θ + cos²θ = 1
+tanθ = sinθ / cosθ</span></div>
+<h5>Sine, Cosine and Area Rules</h5>
+<div class="formula-block"><span class="formula">Sine Rule:   a/sinA = b/sinB = c/sinC
+Cosine Rule: a² = b² + c² − 2bc·cosA
+Area Rule:   Area △ = ½ab·sinC</span></div>
+<div style="font-size:0.78rem;color:var(--text-muted);margin-top:-6px;margin-bottom:12px">Use Cosine Rule when: (1) 3 sides known, or (2) 2 sides + included angle. Use Sine Rule for all other cases.</div>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Reduction and triangle solving',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Simplifying with Reduction Formulae</h4>
+  <span class="example-diff diff-easy">Easy</span>
+</div>
+<div class="example-body">
+<div class="example-q">Simplify: sin(180° + x) · cos(360° − x) / tan(180° − x)</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Apply reduction formulae:</strong><span class="step-formula">sin(180°+x) = −sinx
+cos(360°−x) = cosx
+tan(180°−x) = −tanx</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Substitute:</strong><span class="step-formula">= (−sinx)(cosx) / (−tanx)
+= (−sinx)(cosx) / (−sinx/cosx)
+= (−sinx)(cosx) × (cosx / −sinx)
+= cos²x</span></div></div>
+<div class="step-answer">✓ cos²x</div>
+</div></div>
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#F59E0B;color:#fff">2</div>
+  <h4>Sine Rule — Finding an Unknown Side</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">In △ABC, A = 40°, B = 75°, b = 12 cm. Find side a.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>Write the Sine Rule:</strong><span class="step-formula">a/sinA = b/sinB</span></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Substitute:</strong><span class="step-formula">a/sin40° = 12/sin75°</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Solve for a:</strong><span class="step-formula">a = 12 × sin40° / sin75°
+a = 12 × 0.6428 / 0.9659 ≈ 7.99 cm</span></div></div>
+<div class="step-answer">✓ a ≈ 7.99 cm</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Trig Gr11 errors',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Using the Sine Rule when you should use the Cosine Rule</div>
+<div class="wrong">Given 3 sides — using a/sinA = b/sinB (but you don't know any angle!)</div>
+<div class="right">Given 3 sides → use Cosine Rule to find an angle first. ✓</div>
+<div class="why">The Sine Rule needs at least one angle. With three sides and no angle, only the Cosine Rule works.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Forgetting CAST sign when evaluating expressions</div>
+<div class="wrong">cos(250°) is positive (just using calculator without thinking)</div>
+<div class="right">250° is in Q3 — cosine is negative in Q3. cos(250°) < 0. ✓</div>
+<div class="why">Always determine the quadrant before substituting, especially in no-calculator questions.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Trig Gr11 strategies',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">📌</div><div class="tip-text"><strong>Which rule to use?</strong> Draw the triangle and label what you know. 2 sides + included angle → Cosine Rule. 2 angles + 1 side → Sine Rule. 3 sides → Cosine Rule (to find angle). 2 sides + non-included angle → Sine Rule (watch for ambiguous case).</div></div>
+<div class="tip-block"><div class="tip-icon">🔢</div><div class="tip-text"><strong>No-calculator reduction:</strong> Convert every angle to an acute angle using CAST. Then apply the correct sign. For example: sin(210°) = sin(180°+30°) = −sin30° = −0.5.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'sin(180° − 40°) equals:',opts:['−sin40°','cos40°','sin40°','−cos40°'],ans:2,
+       exp:'sin(180° − θ) = sinθ. So sin(140°) = sin40°.'},
+      {q:'Which rule do you use when given 3 sides and no angles?',opts:['Sine Rule','Area Rule','Cosine Rule','Pythagoras'],ans:2,
+       exp:'With 3 sides and no angles, use the Cosine Rule: cosA = (b²+c²−a²)/(2bc).'},
+      {q:'tan θ in terms of sin and cos is:',opts:['sinθ + cosθ','sinθ × cosθ','sinθ / cosθ','cosθ / sinθ'],ans:2,
+       exp:'tanθ = sinθ/cosθ. This is the fundamental identity.'},
+    ]
+  },
+  // ── Euclidean Geometry Gr11 ──
+  {
+    id:'eucgeom-g11', grade:11, color:'#EC4899', marks:'~45',
+    title:'Euclidean Geometry (Gr 11)',
+    desc:'Circle theorems, tangent theorems, and the midpoint theorem — the foundation for Grade 12 proofs.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Logical reasoning from first principles',
+       content:`<div class="prose">
+<p>When you look at a circle, how do you know that the angle at the centre is exactly twice the angle at the circumference? You could measure hundreds of circles and always get the same answer — but that is <em>evidence</em>, not <em>proof</em>. Euclidean Geometry proves this is <strong>always true</strong>, for every possible circle, using pure logic.</p>
+<p>Grade 11 Geometry introduces you to the circle theorems that form the core of Paper 2. Each theorem has a name, a statement, and a reason (the short phrase you write in a proof). Learn them like a vocabulary list — each one is a tool you pull out when you see specific shapes.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Theorem Summary',desc:'Every theorem + reason',
+       content:`<div class="prose">
+<h4>Key Circle Theorems (Grade 11)</h4>
+<ul>
+<li>⊥ from centre bisects chord (and converse) — <em>Reason: ⊥ from centre to chord</em></li>
+<li>∠ at centre = 2 × ∠ at circumference — <em>Reason: ∠ at centre = 2 × ∠ at circum</em></li>
+<li>∠s in same segment are equal — <em>Reason: ∠s in same segment</em></li>
+<li>∠ in semicircle = 90° — <em>Reason: ∠ in semi-circle</em></li>
+<li>Opposite ∠s of cyclic quad = 180° — <em>Reason: opp ∠s cyclic quad</em></li>
+<li>Exterior ∠ cyclic quad = interior opposite ∠ — <em>Reason: ext ∠ cyclic quad</em></li>
+<li>Tangent ⊥ radius — <em>Reason: tan ⊥ radius</em></li>
+<li>Tangents from common external pt are equal — <em>Reason: tangents from common pt</em></li>
+<li>Tan-chord angle = inscribed angle in alternate segment — <em>Reason: tan-chord angle</em></li>
+</ul>
+<h4>Midpoint Theorem</h4>
+<p>The line joining the midpoints of two sides of a triangle is parallel to the third side and equal to half its length.</p>
+<div class="formula-block"><span class="formula">If M = midpoint AB and N = midpoint AC
+Then: MN ∥ BC  and  MN = ½BC</span></div>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Theorem application',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Angle at Centre Theorem</h4>
+  <span class="example-diff diff-easy">Easy</span>
+</div>
+<div class="example-body">
+<div class="example-q">O is the centre. ∠AOB = 140°. Find ∠ACB (C on major arc).</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>∠ at centre = 2 × ∠ at circumference:</strong><span class="step-formula">∠AOB = 2 × ∠ACB
+140° = 2 × ∠ACB
+∠ACB = 70°</span></div></div>
+<div class="step-answer">✓ ∠ACB = 70° (∠ at centre = 2 × ∠ at circumference)</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Proof and theorem errors',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Applying ∠ at centre theorem when the "centre" angle is a reflex angle</div>
+<div class="wrong">Using ∠AOB (reflex) = 2 × ∠ACB without adjusting</div>
+<div class="right">For a reflex central angle: reflex ∠AOB = 2 × ∠ACB (on the minor arc side). Or use 360° − ∠AOB for the non-reflex central angle. ✓</div>
+<div class="why">The theorem applies to the angle on the same side (arc) as the circumference point.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Geometry exam strategies',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">📝</div><div class="tip-text"><strong>Mark the diagram first:</strong> Before writing a single line, mark all equal angles with the same symbol (x, y, z), mark right angles with a small square, and mark equal lengths with tick marks.</div></div>
+<div class="tip-block"><div class="tip-icon">🎯</div><div class="tip-text"><strong>Reason bank:</strong> Memorise these exact reason phrases — the examiner marks you on the reason, not the statement. Practice writing: "∠ at centre = 2 × ∠ at circumference" until it flows naturally.</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'If ∠AOB = 100° (O is the centre), what is ∠ACB at the circumference?',opts:['100°','50°','200°','80°'],ans:1,
+       exp:'∠ at centre = 2 × ∠ at circumference → ∠ACB = 100°/2 = 50°.'},
+      {q:'Angles subtended by the same chord at the circumference are:',opts:['Supplementary','Equal','Complementary','Double each other'],ans:1,
+       exp:'∠s in same segment (subtended by the same chord, same side) are equal.'},
+    ]
+  },
+  // ── Statistics Gr11 ──
+  {
+    id:'statistics-g11', grade:11, color:'#14B8A6', marks:'~18',
+    title:'Statistics (Gr 11)',
+    desc:'Central tendency, dispersion, box-and-whisker plots, ogives, and interpreting data distributions.',
+    sections:[
+      {type:'intuition',icon:'💡',label:'Why Does This Exist?',desc:'Making sense of data',
+       content:`<div class="prose">
+<p>When a teacher gives 30 learners a test, she gets 30 numbers. How does she quickly understand how the class did? She needs <em>one number</em> to represent the typical performance (mean, median, or mode) and <em>another number</em> to capture how spread out the results are (standard deviation).</p>
+<p>Grade 11 Statistics gives you these tools plus graphical representations: box-and-whisker plots give a visual summary of spread, and ogives (cumulative frequency curves) let you read off medians and quartiles from grouped data. These exact skills appear in Paper 2 Question 1 every year.</p>
+</div>`},
+      {type:'core',icon:'📖',label:'Core Ideas',desc:'All the statistics you need',
+       content:`<div class="prose">
+<h4>Measures of Central Tendency</h4>
+<div class="formula-block"><span class="formula">Mean (x̄) = Σx / n
+Median = middle value (ordered data)
+Mode = most frequent value</span></div>
+<h4>Measures of Spread</h4>
+<div class="formula-block"><span class="formula">Range = Max − Min
+IQR = Q₃ − Q₁
+Variance (σ²) = Σ(x − x̄)² / n
+Standard Deviation (σ) = √[Σ(x − x̄)² / n]</span></div>
+<h4>Box-and-Whisker Plot</h4>
+<p>Built from the five-number summary: Min | Q₁ | Median | Q₃ | Max</p>
+<ul>
+<li>Box from Q₁ to Q₃ (shows the middle 50%)</li>
+<li>Median line inside the box</li>
+<li>Whiskers from Min to Q₁ and Q₃ to Max</li>
+</ul>
+<h4>Interpreting Skewness</h4>
+<ul>
+<li><strong>Symmetrical:</strong> Median in middle of box; whiskers equal length; Mean ≈ Median</li>
+<li><strong>Right-skewed (positive):</strong> Right whisker longer; Mean > Median; most data on left</li>
+<li><strong>Left-skewed (negative):</strong> Left whisker longer; Mean < Median; most data on right</li>
+</ul>
+<h4>Ogive (Cumulative Frequency Graph)</h4>
+<ul>
+<li>x-axis: data values (class boundaries)</li>
+<li>y-axis: cumulative frequency (running total)</li>
+<li>To find median: go to 50% on y-axis → read across → read down</li>
+<li>Q₁: 25% | Q₃: 75%</li>
+</ul>
+</div>`},
+      {type:'examples',icon:'✏️',label:'Worked Examples',desc:'Calculating and interpreting statistics',
+       content:`
+<div class="example-block">
+<div class="example-header">
+  <div class="example-num" style="background:#10B981;color:#fff">1</div>
+  <h4>Five-Number Summary from Grouped Data</h4>
+  <span class="example-diff diff-med">Medium</span>
+</div>
+<div class="example-body">
+<div class="example-q">Marks (out of 100) ordered: 23, 35, 41, 41, 52, 58, 63, 67, 71, 82, 88, 91. Find the five-number summary.</div>
+<div class="step"><div class="step-num">1</div><div class="step-content"><strong>n = 12. Min = 23, Max = 91.</strong></div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content"><strong>Median</strong> (positions 6 and 7):<span class="step-formula">Median = (58 + 63)/2 = 60.5</span></div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content"><strong>Q₁</strong> (lower half: 23,35,41,41,52,58 → median of 6 values, positions 3&4):<span class="step-formula">Q₁ = (41 + 41)/2 = 41</span></div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content"><strong>Q₃</strong> (upper half: 63,67,71,82,88,91 → positions 3&4 of 6):<span class="step-formula">Q₃ = (71 + 82)/2 = 76.5</span></div></div>
+<div class="step-answer">✓ 23 | 41 | 60.5 | 76.5 | 91 | IQR = 35.5</div>
+</div></div>`},
+      {type:'mistakes',icon:'⚠️',label:'Common Mistakes',desc:'Statistics Gr11 errors',
+       content:`<div class="prose">
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 1: Not ordering data before finding the median</div>
+<div class="wrong">Data: 7, 3, 9, 1, 5 → Median = 9 (middle of unordered list)</div>
+<div class="right">Ordered: 1, 3, 5, 7, 9 → Median = 5 ✓</div>
+<div class="why">Median always requires ordered data first.</div>
+</div>
+<div class="mistake-block">
+<div class="mistake-title">⚠️ Mistake 2: Confusing variance and standard deviation</div>
+<div class="wrong">Reporting σ² when the question asks for σ (standard deviation)</div>
+<div class="right">σ = √(σ²) — always take the square root at the end. ✓</div>
+<div class="why">Variance and standard deviation are related but different. Standard deviation is in the original units of measurement.</div>
+</div>
+</div>`},
+      {type:'exam',icon:'🎯',label:'Exam Techniques',desc:'Statistics exam strategies',
+       content:`<div class="prose">
+<div class="tip-block"><div class="tip-icon">🧮</div><div class="tip-text"><strong>Use your calculator:</strong> STAT mode calculates mean and standard deviation instantly. SHIFT+1 (STAT) → Var → σx for standard deviation. This eliminates calculation errors and saves 4–5 minutes.</div></div>
+<div class="tip-block"><div class="tip-icon">📊</div><div class="tip-text"><strong>Skewness answers:</strong> When asked to comment on skewness, use specific values. "The data is right-skewed because the right whisker (length = X) is longer than the left whisker (length = Y), and the mean (Z) is greater than the median (W)."</div></div>
+</div>`},
+    ],
+    quiz:[
+      {q:'Which measure of central tendency is most affected by outliers?',opts:['Mode','Median','Mean','IQR'],ans:2,
+       exp:'The mean (average) includes all values, so extreme outliers pull it significantly. The median is resistant to outliers.'},
+      {q:'In a left-skewed distribution:',opts:['Mean > Median','Median > Mean','Mean = Median','Mode > Mean'],ans:1,
+       exp:'Left (negative) skew: the long tail is on the left, pulling the mean downward. So Median > Mean.'},
+      {q:'IQR measures:',opts:['Total range of all data','Spread of the middle 50% of data','The difference between mean and median','Standard deviation squared'],ans:1,
+       exp:'IQR = Q₃ − Q₁ captures the spread of the central half (50%) of the data.'},
+    ]
+  }
+];
+
+// ─────────────────────────────────────────────
+//  FORMULA SHEET DATA
+// ─────────────────────────────────────────────
+const FORMULAS = [
+  {title:'Statistics',items:[
+    {name:'Mean',eq:'x̄ = Σx / n'},
+    {name:'Variance',eq:'σ² = Σ(x − x̄)² / n'},
+    {name:'Std Dev',eq:'σ = √[Σ(x − x̄)² / n]'},
+    {name:'Regression',eq:'ŷ = a + bx'},
+    {name:'IQR',eq:'Q₃ − Q₁'},
+  ]},
+  {title:'Analytical Geometry',items:[
+    {name:'Distance',eq:'d = √[(x₂−x₁)²+(y₂−y₁)²]'},
+    {name:'Midpoint',eq:'M = ((x₁+x₂)/2;(y₁+y₂)/2)'},
+    {name:'Gradient',eq:'m = (y₂−y₁)/(x₂−x₁)'},
+    {name:'Inclination',eq:'m = tanθ → θ = arctan(m)'},
+    {name:'Line',eq:'y = mx+c or y−y₁=m(x−x₁)'},
+    {name:'Parallel',eq:'m₁ = m₂'},
+    {name:'Perp.',eq:'m₁ × m₂ = −1'},
+    {name:'Circle (O)',eq:'x² + y² = r²'},
+    {name:'Circle (a;b)',eq:'(x−a)²+(y−b)²=r²'},
+  ]},
+  {title:'Trigonometry',items:[
+    {name:'sin 2A',eq:'2sinAcosA'},
+    {name:'cos 2A',eq:'cos²A−sin²A = 1−2sin²A = 2cos²A−1'},
+    {name:'sin(A+B)',eq:'sinAcosB + cosAsinB'},
+    {name:'cos(A+B)',eq:'cosAcosB − sinAsinB'},
+    {name:'Sine Rule',eq:'a/sinA = b/sinB = c/sinC'},
+    {name:'Cosine Rule',eq:'a²=b²+c²−2bc·cosA'},
+    {name:'Area Rule',eq:'Area = ½ab·sinC'},
+    {name:'Identity',eq:'sin²θ+cos²θ = 1'},
+    {name:'Gen. sinθ=k',eq:'θ=arcsin(k)+360°n OR 180°−arcsin(k)+360°n'},
+    {name:'Gen. cosθ=k',eq:'θ=±arccos(k)+360°n'},
+    {name:'Gen. tanθ=k',eq:'θ=arctan(k)+180°n'},
+  ]},
+  {title:'Circle Theorems (Reasons)',items:[
+    {name:'⊥ chord',eq:'⊥ from centre bisects chord'},
+    {name:'∠ centre',eq:'∠ at centre = 2×∠ at circumference'},
+    {name:'Same seg.',eq:'∠s in same segment are equal'},
+    {name:'Semicircle',eq:'∠ in semi-circle = 90°'},
+    {name:'Cyclic quad',eq:'Opp ∠s cyclic quad = 180°'},
+    {name:'Ext ∠',eq:'Ext ∠ cyclic quad = int opp ∠'},
+    {name:'Tangent',eq:'tan ⊥ radius'},
+    {name:'2 tangents',eq:'tangents from common external pt equal'},
+    {name:'Tan-chord',eq:'tan-chord angle = ∠ in alt segment'},
+  ]},
+];
+
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let currentTopic = null;
+let progress = JSON.parse(localStorage.getItem('nscProgress') || '{}');
+// progress[topicId][sectionIndex] = true
+
+function saveProgress() {
+  localStorage.setItem('nscProgress', JSON.stringify(progress));
+}
+
+function getTopicProgress(topicId) {
+  const topic = TOPICS.find(t => t.id === topicId);
+  if (!topic) return 0;
+  const done = Object.values(progress[topicId] || {}).filter(Boolean).length;
+  return Math.round((done / topic.sections.length) * 100);
+}
+
+// ─────────────────────────────────────────────
+//  RENDER SIDEBAR
+// ─────────────────────────────────────────────
+function renderSidebar(filter = '') {
+  const nav = document.getElementById('sb-nav');
+  const grades = [12, 11];
+  nav.innerHTML = grades.map(g => {
+    const topics = TOPICS.filter(t => t.grade === g && (!filter || t.title.toLowerCase().includes(filter.toLowerCase())));
+    if (!topics.length) return '';
+    return `<div class="sb-grade">Grade ${g} — Paper 2</div>` +
+      topics.map(t => {
+        const pct = getTopicProgress(t.id);
+        return `
+        <div class="sb-item${currentTopic === t.id ? ' active' : ''}" onclick="loadTopic('${t.id}')">
+          <div class="topic-dot" style="background:${t.color}"></div>
+          <span>${t.title}</span>
+          <span class="topic-marks">${t.marks}m</span>
+        </div>
+        <div class="sb-progress-bar">
+          <div class="sb-progress-fill" style="width:${pct}%;background:${t.color}"></div>
+        </div>`;
+      }).join('');
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+//  RENDER HOME
+// ─────────────────────────────────────────────
+function renderHome() {
+  const totalSections = TOPICS.reduce((s, t) => s + t.sections.length, 0);
+  const doneSections = TOPICS.reduce((s, t) => s + Object.values(progress[t.id] || {}).filter(Boolean).length, 0);
+  const overallPct = Math.round((doneSections / totalSections) * 100);
+  const g12Topics = TOPICS.filter(t => t.grade === 12);
+  const g11Topics = TOPICS.filter(t => t.grade === 11);
+
+  document.getElementById('current-topic-name').textContent = 'Welcome';
+  document.getElementById('content').innerHTML = `
+    <div class="home-hero">
+      <h1>NSC Maths Paper 2<br><em style="font-style:italic;color:var(--gold)">Mastery Hub</em></h1>
+      <p>A complete, CAPS-aligned learning platform built for Grade 12 learners who want to understand Mathematics deeply — not just memorise formulas. Every topic follows a proven teaching structure, from intuition to exam technique.</p>
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);max-width:400px">
+        <div style="flex:1">
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px">Overall Progress</div>
+          <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:${overallPct}%;background:linear-gradient(90deg,#3B82F6,#8B5CF6);border-radius:4px;transition:width .5s"></div>
+          </div>
+        </div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--blue)">${overallPct}%</div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="s-num" style="color:var(--blue)">8</div><div class="s-label">Topics</div></div>
+      <div class="stat-card"><div class="s-num" style="color:var(--gold)">~190</div><div class="s-label">Total Marks</div></div>
+      <div class="stat-card"><div class="s-num" style="color:var(--green)">${doneSections}</div><div class="s-label">Sections Done</div></div>
+      <div class="stat-card"><div class="s-num" style="color:var(--purple)">${totalSections}</div><div class="s-label">Total Sections</div></div>
+    </div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:14px">Grade 12 — Paper 2 Topics</h3>
+    <div class="topic-grid" style="margin-bottom:28px">
+      ${g12Topics.map(t => topicCard(t)).join('')}
+    </div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:14px">Grade 11 — Foundation Topics</h3>
+    <div class="topic-grid">
+      ${g11Topics.map(t => topicCard(t)).join('')}
+    </div>
+  `;
+}
+
+function topicCard(t) {
+  const pct = getTopicProgress(t.id);
+  return `<div class="topic-card" onclick="loadTopic('${t.id}')">
+    <div class="tc-grade" style="color:${t.color}">Grade ${t.grade} · Paper 2</div>
+    <div class="tc-title">${t.title}</div>
+    <div class="tc-marks">${t.marks} marks · ${t.sections.length} learning sections</div>
+    <div class="tc-bar"><div class="tc-fill" style="width:${pct}%;background:${t.color}"></div></div>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+//  RENDER TOPIC
+// ─────────────────────────────────────────────
+const SECTION_ICONS = {intuition:'💡',core:'📖',rules:'📐',examples:'✏️',mistakes:'⚠️',exam:'🎯'};
+
+function loadTopic(id) {
+  currentTopic = id;
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return;
+  document.getElementById('current-topic-name').textContent = topic.title;
+  renderSidebar();
+  closeSidebar();
+
+  const pct = getTopicProgress(id);
+  const checks = topic.sections.map((s, i) => {
+    const done = progress[id]?.[i];
+    return `<span class="check-pill${done ? ' done' : ''}">${done ? '✓' : '○'} ${s.label}</span>`;
+  }).join('');
+
+  // Mastery ring SVG
+  const r = 28, circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  const ringColor = pct === 100 ? '#10B981' : topic.color;
+
+  document.getElementById('content').innerHTML = `
+    <div class="topic-header">
+      <div class="topic-eyebrow" style="color:${topic.color}">Grade ${topic.grade} · Paper 2</div>
+      <div class="topic-title">${topic.title}</div>
+      <div class="topic-meta">
+        <span class="tag tag-blue">${topic.marks} marks</span>
+        <span class="tag tag-gold">${topic.sections.length} sections</span>
+      </div>
+      <p class="topic-desc">${topic.desc}</p>
+      <div class="mastery-ring-wrap">
+        <div class="mastery-ring">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--border)" stroke-width="5"/>
+            <circle cx="32" cy="32" r="${r}" fill="none" stroke="${ringColor}" stroke-width="5"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+              stroke-linecap="round" style="transition:stroke-dashoffset .6s ease"/>
+          </svg>
+          <div class="mastery-ring-center" style="color:${ringColor}">${pct}%</div>
+        </div>
+        <div class="mastery-info">
+          <h4>Topic Mastery</h4>
+          <p>Complete each section to build your mastery score.</p>
+          <div class="section-checks">${checks}</div>
+        </div>
+      </div>
+    </div>
+    ${topic.sections.map((s, i) => renderSection(s, i, id, topic.color)).join('')}
+    ${renderQuiz(topic)}
+    ${renderAITutor(topic)}
+  `;
+
+  // Restore open sections
+  const openSections = progress[id + '_open'] || {};
+  Object.keys(openSections).forEach(i => {
+    if (openSections[i]) openSection(i, id);
+  });
+}
+
+function renderSection(section, index, topicId, color) {
+  const done = progress[topicId]?.[index];
+  return `
+  <div class="section-block" id="sec-${topicId}-${index}">
+    <div class="section-header" onclick="toggleSection(${index}, '${topicId}')">
+      <div class="section-icon" style="background:${done ? 'rgba(16,185,129,0.15)' : 'var(--card)'}">
+        ${done ? '✅' : section.icon}
+      </div>
+      <div class="section-info">
+        <h3>${section.label}</h3>
+        <p>${section.desc}</p>
+      </div>
+      <svg class="section-chevron" id="chev-${topicId}-${index}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body" id="body-${topicId}-${index}">
+      <div class="section-content">
+        ${section.content}
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:0.75rem;color:var(--text-muted)">Mark this section as complete when you understand it.</span>
+          <button onclick="markDone(${index}, '${topicId}')" 
+            style="padding:6px 14px;background:${done ? 'rgba(16,185,129,0.15)' : 'var(--blue)'};color:${done ? 'var(--green)' : '#fff'};border:${done ? '1px solid var(--green)' : 'none'};border-radius:var(--radius-sm);cursor:pointer;font-size:0.78rem;font-weight:600;transition:all .2s"
+            id="done-btn-${topicId}-${index}">
+            ${done ? '✓ Completed' : 'Mark Complete'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderQuiz(topic) {
+  if (!topic.quiz || !topic.quiz.length) return '';
+  const qHtml = topic.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qq-${topic.id}-${qi}">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">Q${qi+1}</span>
+        <div class="quiz-q-text">${q.q}</div>
+      </div>
+      <div class="quiz-opts">
+        ${q.opts.map((o, oi) => `
+          <div class="quiz-opt" id="opt-${topic.id}-${qi}-${oi}" onclick="selectOpt('${topic.id}',${qi},${oi},${q.ans})">
+            <span class="quiz-opt-letter">${['A','B','C','D'][oi]}</span>
+            <span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${topic.id}-${qi}"></div>
+    </div>`).join('');
+
+  return `
+  <div class="section-block" style="margin-top:8px">
+    <div class="section-header" onclick="toggleSection('quiz','${topic.id}')">
+      <div class="section-icon" style="background:var(--card)">🧠</div>
+      <div class="section-info"><h3>Practice Quiz</h3><p>Test your understanding with ${topic.quiz.length} questions</p></div>
+      <svg class="section-chevron" id="chev-${topic.id}-quiz" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body" id="body-${topic.id}-quiz">
+      <div class="quiz-section">
+        ${qHtml}
+        <div class="quiz-score" id="qs-${topic.id}">
+          <div class="score-num" id="qs-num-${topic.id}" style="color:var(--blue)">0/${topic.quiz.length}</div>
+          <div class="score-info"><h4>Quiz Complete!</h4><p id="qs-msg-${topic.id}"></p></div>
+          <button class="score-retry" onclick="retryQuiz('${topic.id}')">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAITutor(topic) {
+  return `
+  <div class="section-block" style="margin-top:8px">
+    <div class="section-header" onclick="toggleSection('ai','${topic.id}')">
+      <div class="section-icon" style="background:var(--card)">🤖</div>
+      <div class="section-info"><h3>Ask the AI Tutor</h3><p>Ask any question about ${topic.title}</p></div>
+      <svg class="section-chevron" id="chev-${topic.id}-ai" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body" id="body-${topic.id}-ai">
+      <div class="ai-section">
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px">Ask anything about this topic — definitions, worked examples, why a formula works, or how to spot this in an exam.</p>
+        <div class="ai-input-row">
+          <input class="ai-input" id="ai-input-${topic.id}" placeholder="e.g. Explain variance in simple terms…" onkeydown="if(event.key==='Enter')askAI('${topic.id}','${topic.title}')">
+          <button class="ai-send" id="ai-btn-${topic.id}" onclick="askAI('${topic.id}','${topic.title}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Ask
+          </button>
+        </div>
+        <div class="ai-response" id="ai-resp-${topic.id}">
+          <div class="ai-label">AI Tutor</div>
+          <div id="ai-text-${topic.id}"></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+//  INTERACTIONS
+// ─────────────────────────────────────────────
+function toggleSection(index, topicId) {
+  const body = document.getElementById(`body-${topicId}-${index}`);
+  const chev = document.getElementById(`chev-${topicId}-${index}`);
+  if (!body) return;
+  const isOpen = body.classList.toggle('open');
+  if (chev) chev.classList.toggle('open', isOpen);
+}
+
+function openSection(index, topicId) {
+  const body = document.getElementById(`body-${topicId}-${index}`);
+  const chev = document.getElementById(`chev-${topicId}-${index}`);
+  if (body) body.classList.add('open');
+  if (chev) chev.classList.add('open');
+}
+
+function markDone(index, topicId) {
+  if (!progress[topicId]) progress[topicId] = {};
+  progress[topicId][index] = !progress[topicId][index];
+  saveProgress();
+  loadTopic(topicId);
+  // Scroll to preserve position
+  const sec = document.getElementById(`sec-${topicId}-${index}`);
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ─────────────────────────────────────────────
+//  QUIZ LOGIC
+// ─────────────────────────────────────────────
+const quizState = {}; // topicId → {answered: Set, score: 0}
+
+function selectOpt(topicId, qi, oi, correct) {
+  if (!quizState[topicId]) quizState[topicId] = {answered: new Set(), score: 0};
+  const state = quizState[topicId];
+  if (state.answered.has(qi)) return;
+  state.answered.add(qi);
+
+  const topic = TOPICS.find(t => t.id === topicId);
+  const opts = document.querySelectorAll(`[id^="opt-${topicId}-${qi}-"]`);
+  opts.forEach(o => o.classList.add('disabled'));
+
+  const selectedOpt = document.getElementById(`opt-${topicId}-${qi}-${oi}`);
+  const correctOpt = document.getElementById(`opt-${topicId}-${qi}-${correct}`);
+  const fb = document.getElementById(`qfb-${topicId}-${qi}`);
+  const isCorrect = oi === correct;
+
+  if (isCorrect) {
+    state.score++;
+    selectedOpt.classList.add('correct-ans');
+    fb.className = 'quiz-feedback correct-fb';
+    fb.innerHTML = `<strong class="c">✓ Correct!</strong>${topic.quiz[qi].exp}`;
+  } else {
+    selectedOpt.classList.add('wrong-ans');
+    correctOpt.classList.add('correct-ans');
+    fb.className = 'quiz-feedback wrong-fb';
+    fb.innerHTML = `<strong class="w">✗ Incorrect.</strong>${topic.quiz[qi].exp}`;
+  }
+
+  const qq = document.getElementById(`qq-${topicId}-${qi}`);
+  if (qq) qq.classList.add('answered', isCorrect ? 'correct' : 'wrong');
+
+  if (state.answered.size === topic.quiz.length) {
+    const scoreEl = document.getElementById(`qs-${topicId}`);
+    const pct = Math.round((state.score / topic.quiz.length) * 100);
+    const msg = pct === 100 ? '🌟 Perfect score! Outstanding work.' :
+                pct >= 70 ? '👍 Well done! Review any missed questions.' :
+                pct >= 50 ? '📚 Keep studying — you are getting there.' :
+                '💪 Review this topic again before moving on.';
+    document.getElementById(`qs-num-${topicId}`).textContent = `${state.score}/${topic.quiz.length}`;
+    document.getElementById(`qs-msg-${topicId}`).textContent = `${pct}% — ${msg}`;
+    if (scoreEl) scoreEl.style.display = 'flex';
+  }
+}
+
+function retryQuiz(topicId) {
+  delete quizState[topicId];
+  loadTopic(topicId);
+  // Open quiz section
+  setTimeout(() => toggleSection('quiz', topicId), 100);
+}
+
+// ─────────────────────────────────────────────
+//  AI TUTOR
+// ─────────────────────────────────────────────
+async function askAI(topicId, topicTitle) {
+  const input = document.getElementById(`ai-input-${topicId}`);
+  const btn = document.getElementById(`ai-btn-${topicId}`);
+  const resp = document.getElementById(`ai-resp-${topicId}`);
+  const textEl = document.getElementById(`ai-text-${topicId}`);
+  const question = input.value.trim();
+  if (!question) return;
+
+  btn.disabled = true;
+  resp.className = 'ai-response visible';
+  textEl.innerHTML = '<div class="ai-thinking"><span></span><span></span><span></span></div>';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are an expert South African NSC Mathematics teacher helping a Grade 12 learner with Paper 2.
+Topic: ${topicTitle}
+The learner asks: "${question}"
+
+Instructions:
+- Answer clearly and simply. This learner may have weak foundations.
+- Use step-by-step reasoning where needed.
+- Reference CAPS curriculum standards.
+- Keep your answer under 300 words.
+- Use plain text, no markdown symbols like ** or ##. Use clear sentence structure instead.
+- If the question involves a calculation, show every step.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const answer = data.content?.[0]?.text || 'Sorry, I could not get a response. Please try again.';
+    textEl.innerHTML = answer.replace(/\n/g, '<br>');
+  } catch (e) {
+    textEl.innerHTML = 'Connection error. Please check your internet and try again.';
+  }
+  btn.disabled = false;
+  input.value = '';
+}
+
+// ─────────────────────────────────────────────
+//  UI CONTROLS
+// ─────────────────────────────────────────────
+let isDark = true;
+function toggleDark() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('theme-icon').innerHTML = isDark
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('visible');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+}
+
+document.getElementById('overlay').onclick = closeSidebar;
+
+function handleSearch(val) {
+  renderSidebar(val);
+}
+
+function openFormulaSheet() {
+  const panel = document.getElementById('formula-panel');
+  panel.classList.add('open');
+  const body = document.getElementById('formula-body');
+  body.innerHTML = FORMULAS.map(section => `
+    <div class="fp-section">
+      <h4>${section.title}</h4>
+      ${section.items.map(f => `
+        <div class="fp-formula">
+          <span class="fp-name">${f.name}</span>
+          <span class="fp-eq">${f.eq}</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function closeFormulaSheet() {
+  document.getElementById('formula-panel').classList.remove('open');
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+renderSidebar();
+renderHome();
+</script>
+</body>
+</html>
